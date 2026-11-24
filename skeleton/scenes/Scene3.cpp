@@ -7,6 +7,9 @@ void Scene3::init() {
 	add_force_generator<Whirlwind_generator>(50, 0, Vector3D(-50, -50, -50), 100);
 	add_force_generator<Explosion_generator>(Vector3D(0, 20, 0), 500, 50000, 0.5);
 
+	//add_force_generator<Fog_particle_system>(Vector3D(0, 0, 0));
+	//add_force_generator<Spring_force_generator>();
+
 	// Crear partículas
 	//generate_particles();
 	//add_particle_system<Stream_particle_system>(Vector3D(0, 0, 0), Vector3D(0, 1, 0));

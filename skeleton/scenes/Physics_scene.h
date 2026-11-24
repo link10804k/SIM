@@ -14,8 +14,11 @@
 #include "../objects/forces/Whirlwind_generator.h"
 #include "../objects/forces/Explosion_generator.h"
 
+#include "../objects/forces/Spring_force_generator.h"
+
 #include <memory>
 #include <array>
+#include <type_traits>
 
 class Physics_scene : public Scene {
     friend class Simple_gravity_generator;
@@ -50,7 +53,7 @@ public:
     }
 
     template<typename T, typename ...Ts>
-        requires std::is_base_of_v<Force_generator, T>
+    requires std::is_base_of_v<Force_generator, T> && (!std::is_base_of_v<Spring_force_generator, T>)
     inline void add_force_generator(Ts... args) {
         if (num_force_generators < MAX_FORCE_GENERATORS) {
             force_generators[num_force_generators] = std::make_unique<T>(T(*this, std::forward<Ts>(args)...));
