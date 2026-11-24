@@ -40,7 +40,7 @@ public:
 
     void update(double dt) final override;
 
-    void add_particle(Vector3 p, Vector3 v, float d, float m, float l, Vector4 c, std::array<bool, MAX_FORCE_GENERATORS> force_gens_to_subscribe);
+    int add_particle(Vector3 p, Vector3 v, float d, float m, float l, Vector4 c, std::array<bool, MAX_FORCE_GENERATORS> force_gens_to_subscribe);
     void kill_all_particles();
 
     template<typename T, typename ...Ts>
@@ -59,6 +59,10 @@ public:
             force_generators[num_force_generators] = std::make_unique<T>(T(*this, std::forward<Ts>(args)...));
             ++num_force_generators;
         }
+    }
+
+    void add_spring(int p1, int p2) {
+
     }
 
     void set_active_force_generator(int index, bool active);

@@ -13,7 +13,12 @@ void Scene3::init() {
 	// Crear partículas
 	//generate_particles();
 	//add_particle_system<Stream_particle_system>(Vector3D(0, 0, 0), Vector3D(0, 1, 0));
-	add_particle_system<Fog_particle_system>(Vector3D(0, 0, 0));
+	//add_particle_system<Fog_particle_system>(Vector3D(0, 0, 0));
+
+	int p1 = add_particle(Vector3(-20, 20, 0), Vector3(0, 0, 0), 0.98f, 1, 10, Vector4(1, 0, 0, 1), { true, true, true, true });
+	int p2 = add_particle(Vector3(20, 20, 0), Vector3(0, 0, 0), 0.98f, 1, 10, Vector4(0, 1, 0, 1), { true, true, true, true });
+
+	add_spring(p1, p2/*parámetros muelle*/);
 }
 
 void Scene3::cleanup() {

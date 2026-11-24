@@ -84,7 +84,7 @@ void Physics_scene::update(double dt) {
     //std::cout << "Particles: " << num_particles+particles_removed << "\nParticles removed: " << particles_removed << "\nParticles now: " << num_particles << "\n";
 }
 
-void Physics_scene::add_particle(Vector3 p, Vector3 v, float d, float m, float l, Vector4 c, std::array<bool, MAX_FORCE_GENERATORS> force_gens_to_subscribe) {
+int Physics_scene::add_particle(Vector3 p, Vector3 v, float d, float m, float l, Vector4 c, std::array<bool, MAX_FORCE_GENERATORS> force_gens_to_subscribe) {
     if (num_particles >= MAX_PARTICLES) return;
 
     int index;
@@ -133,6 +133,7 @@ void Physics_scene::add_particle(Vector3 p, Vector3 v, float d, float m, float l
         particles_struct->subscribed_force_gens[index][i] = force_gens_to_subscribe[i];
 
     ++num_particles;
+    return index;
 }
 
 void Physics_scene::kill_all_particles() {
