@@ -13,7 +13,6 @@
     <ClCompile Include="SceneManager.cpp" />
     <ClCompile Include="utils\Vector3D.cpp" />
     <ClCompile Include="scenes\Scene0.cpp" />
-    <ClCompile Include="objects\Particle.cpp" />
     <ClCompile Include="scenes\Scene1.cpp" />
     <ClCompile Include="scenes\Scene2.cpp" />
     <ClCompile Include="objects\particle_systems\Particle_system.cpp" />
@@ -25,7 +24,9 @@
     <ClCompile Include="objects\forces\Explosion_generator.cpp" />
     <ClCompile Include="objects\particle_systems\Stream_particle_system.cpp" />
     <ClCompile Include="objects\particle_systems\Fog_particle_system.cpp" />
-    <ClCompile Include="objects\forces\Spring_force_generator.cpp" />
+    <ClCompile Include="objects\forces\Buoyancy_generator.cpp" />
+    <ClCompile Include="objects\forces\Spring_generator.cpp" />
+    <ClCompile Include="objects\Particle.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core.hpp" />
@@ -42,7 +43,6 @@
     <ClInclude Include="EmptyScene.h" />
     <ClInclude Include="utils\Vector3D.h" />
     <ClInclude Include="scenes\Scene0.h" />
-    <ClInclude Include="objects\Particle.h" />
     <ClInclude Include="scenes\Scene1.h" />
     <ClInclude Include="utils\maths.h" />
     <ClInclude Include="scenes\Scene2.h" />
@@ -58,6 +58,10 @@
     <ClInclude Include="objects\particle_systems\Fog_particle_system.h" />
     <ClInclude Include="utils\memory_allocator.h" />
     <ClInclude Include="objects\forces\Spring_force_generator.h" />
+    <ClInclude Include="objects\forces\Buoyancy_generator.h" />
+    <ClInclude Include="objects\forces\Spring_generator.h" />
+    <ClInclude Include="globals.h" />
+    <ClInclude Include="objects\Particle.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">

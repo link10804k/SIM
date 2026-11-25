@@ -4,6 +4,8 @@
 #include "../Scene.h"
 #include "../RenderUtils.hpp"
 
+#include "../globals.h"
+
 #include "../objects/particle_systems/Particle_system.h"
 #include "../objects/particle_systems/Stream_particle_system.h"
 #include "../objects/particle_systems/Fog_particle_system.h"
@@ -14,26 +16,26 @@
 #include "../objects/forces/Whirlwind_generator.h"
 #include "../objects/forces/Explosion_generator.h"
 
-#include "../objects/forces/Spring_force_generator.h"
+#include "../objects/forces/Buoyancy_generator.h"
+
+#include "../objects/forces/Spring_generator.h"
 
 #include <memory>
 #include <array>
 #include <type_traits>
 
 class Physics_scene : public Scene {
+    friend class Stream_particle_generator;
+    friend class Fog_particle_generator;
+
     friend class Simple_gravity_generator;
     friend class Wind_generator;
     friend class Whirlwind_generator;
     friend class Explosion_generator;
 
-    friend class Stream_particle_generator;
-    friend class Fog_particle_generator;
-public:
-    // Constantes
-    static constexpr int MAX_PARTICLES = 4096 * 8;
-    static constexpr int MAX_PARTICLE_SYSTEMS = 512;
-    static constexpr int MAX_FORCE_GENERATORS = 512;
-    static constexpr int MAX_SPRINGS = 1024;
+    friend class Buoyancy_generator;
+    
+    friend class Spring_generator;
 public:
     Physics_scene(std::string name);
     virtual ~Physics_scene();
@@ -53,7 +55,7 @@ public:
     }
 
     template<typename T, typename ...Ts>
-    requires std::is_base_of_v<Force_generator, T> && (!std::is_base_of_v<Spring_force_generator, T>)
+    requires std::is_base_of_v<Force_generator, T> && (!std::is_base_of_v<Spring_generator, T>)
     inline void add_force_generator(Ts... args) {
         if (num_force_generators < MAX_FORCE_GENERATORS) {
             force_generators[num_force_generators] = std::make_unique<T>(T(*this, std::forward<Ts>(args)...));
@@ -135,7 +137,8 @@ private:
         bool subscribed_force_gens[MAX_PARTICLES][MAX_FORCE_GENERATORS];
 
         Index_stack free_particle_index_stack;
-    }; Particles_struct* particles_struct;
+    }; 
+    Particles_struct* particles;
     //std::unique_ptr<Particles_struct> particles_struct;
 
     physx::PxShape* particle_shape = CreateShape(physx::PxSphereGeometry(0.2f));
