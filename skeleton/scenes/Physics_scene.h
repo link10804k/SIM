@@ -46,7 +46,7 @@ public:
     void kill_all_particles();
 
     template<typename T, typename ...Ts>
-        requires std::is_base_of_v<Particle_system, T>
+    requires std::is_base_of_v<Particle_system, T>
     inline void add_particle_system(Ts... args) {
         if (num_particle_systems < MAX_PARTICLE_SYSTEMS) {
             particle_systems[num_particle_systems] = std::make_unique<T>(T(*this, std::forward<Ts>(args)...));
@@ -55,7 +55,7 @@ public:
     }
 
     template<typename T, typename ...Ts>
-    requires std::is_base_of_v<Force_generator, T> && (!std::is_base_of_v<Spring_generator, T>)
+    requires std::is_base_of_v<Force_generator, T>
     inline void add_force_generator(Ts... args) {
         if (num_force_generators < MAX_FORCE_GENERATORS) {
             force_generators[num_force_generators] = std::make_unique<T>(T(*this, std::forward<Ts>(args)...));
@@ -63,8 +63,19 @@ public:
         }
     }
 
-    void add_spring(int p1, int p2) {
+    template<>
+    inline void add_force_generator<Spring_generator>() {
+        if (num_force_generators < MAX_FORCE_GENERATORS) {
+            force_generators[num_force_generators] = std::make_unique<Spring_generator>(Spring_generator(*this/*, std::forward<Ts>(args)...)*/));
+            spring_generator = (Spring_generator*)force_generators[num_force_generators].get();
 
+            ++num_force_generators;
+        }
+    }
+
+    inline void add_spring(int p1, int p2, float k, float rest_length) {
+        assert(spring_generator != nullptr);
+        spring_generator->add_spring(p1, p2, k, rest_length);
     }
 
     void set_active_force_generator(int index, bool active);
@@ -139,7 +150,6 @@ private:
         Index_stack free_particle_index_stack;
     }; 
     Particles_struct* particles;
-    //std::unique_ptr<Particles_struct> particles_struct;
 
     physx::PxShape* particle_shape = CreateShape(physx::PxSphereGeometry(0.2f));
 
@@ -154,11 +164,8 @@ private:
     int num_force_generators = 0;
     std::unique_ptr<Force_generator> force_generators[MAX_FORCE_GENERATORS];
     bool act_force_gens[MAX_FORCE_GENERATORS];
-
     // Muelles
-    int num_springs = 0;
-    //std::unique_ptr<>
-    bool act_springs[MAX_SPRINGS];
+    Spring_generator* spring_generator = nullptr; // NO HACER DELETE
 
     // Render
     void render(int count);

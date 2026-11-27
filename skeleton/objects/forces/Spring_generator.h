@@ -3,26 +3,26 @@
 
 #include "Force_generator.h"
 
+#include "../../globals.h"
+
 #include <vector>
 
 class Spring_generator : public Force_generator {
 public:
-	Spring_generator(Physics_scene& scene, float k, float rest_length);
-	virtual ~Spring_generator() = default;
+	Spring_generator(Physics_scene& scene);
+	virtual ~Spring_generator();
 
 	void apply_force(double dt, int index) override;
-private:
-	// N objetos
-	float k;
-	float rest_length;
 
-	// N relaciones en un solo objeto
+	void add_spring(int p1, int p2, float k, float rest_length);
+private:
 	struct Relation {
 		int other_index;
 		float k;
 		float rest_length;
 	};
-	std::vector<Relation>* relations = nullptr;
+	//using vr = std::vector<Relation>[MAX_PARTICLES];
+	std::vector<Relation>* relations;
 };
 
 #endif

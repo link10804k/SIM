@@ -26,10 +26,12 @@
 #include "scenes/Scene1.h"
 #include "scenes/Scene2.h"
 #include "scenes/Scene3.h"
+#include "scenes/Scene4.h"
 
 #include <foundation/PxSimpleTypes.h>
 #include <PxPhysicsVersion.h> // <- Macros for PhysX version checking
 
+#include <Windows.h> // CNG: Por alguna razón explota si no incluyo la biblioteca de windows
 
 // CNG: Flag para usar todas las gpus del ordenador
 extern "C" {
@@ -111,14 +113,16 @@ void initPhysics(bool interactive)
 	//SceneManager::instance().registerScene<Scene0>("Scene0");
 	//SceneManager::instance().registerScene<Scene1>("Scene1");
 	//SceneManager::instance().registerScene<Scene2>("Scene2");
-	SceneManager::instance().registerScene<Scene3>("Scene3");
+	//SceneManager::instance().registerScene<Scene3>("Scene3");
+	SceneManager::instance().registerScene<Scene4>("Scene4");
 	
 	// Cargar la escena inicial
 	//SceneManager::instance().changeScene("EscenaVacia");
 	//SceneManager::instance().changeScene("Scene0");
 	//SceneManager::instance().changeScene("Scene1");
 	//SceneManager::instance().changeScene("Scene2");
-	SceneManager::instance().changeScene("Scene3");
+	//SceneManager::instance().changeScene("Scene3");
+	SceneManager::instance().changeScene("Scene4");
 }
 
 
