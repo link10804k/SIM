@@ -66,7 +66,7 @@ public:
     template<>
     inline void add_force_generator<Spring_generator>() {
         if (num_force_generators < MAX_FORCE_GENERATORS) {
-            force_generators[num_force_generators] = std::make_unique<Spring_generator>(Spring_generator(*this/*, std::forward<Ts>(args)...)*/));
+            force_generators[num_force_generators] = std::make_unique<Spring_generator>(*this);
             spring_generator = (Spring_generator*)force_generators[num_force_generators].get();
 
             ++num_force_generators;

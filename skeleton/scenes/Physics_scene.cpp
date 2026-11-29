@@ -48,11 +48,6 @@ void Physics_scene::update(double dt) {
                 continue;
             }
 
-            // Limpiar acumulador de fuerzas
-            particles->forc.x[i] = 0;
-            particles->forc.y[i] = 0;
-            particles->forc.z[i] = 0;
-
             // Aplicar fuerzas
             for (int j = 0; j < num_force_generators; ++j) {
                 if (act_force_gens[j] && particles->subscribed_force_gens[i][j])
@@ -61,6 +56,11 @@ void Physics_scene::update(double dt) {
 
             // Integrar
             integrate(dt, i);
+
+            // Limpiar acumulador de fuerzas
+            particles->forc.x[i] = 0;
+            particles->forc.y[i] = 0;
+            particles->forc.z[i] = 0;
 
             // Insertar en array para el renderizado
             positions[count * 3] = particles->tr.pos.x[i];
@@ -193,7 +193,7 @@ void Physics_scene::render(int count) {
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glDisable(GL_LIGHTING);
-    glPointSize(1.0f);
+    glPointSize(5.0f);
     glEnableClientState(GL_VERTEX_ARRAY);
     glVertexPointer(3, GL_FLOAT, 0, positions);
     glEnableClientState(GL_COLOR_ARRAY);
