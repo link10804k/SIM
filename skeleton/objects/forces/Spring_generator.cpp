@@ -28,7 +28,7 @@ Spring_generator::~Spring_generator() {
 
 void Spring_generator::apply_force(double dt, int index) {
 	for (const Relation& r : relations[index]) {
-		if (index < r.other_index) {
+		if (index < r.other_index || scene.particles->subscribed_force_gens[r.other_index][]) {
 			Vector3D dist =
 				Vector3D(scene.particles->tr.pos.x[r.other_index], scene.particles->tr.pos.y[r.other_index], scene.particles->tr.pos.z[r.other_index])
 				- Vector3D(scene.particles->tr.pos.x[index], scene.particles->tr.pos.y[index], scene.particles->tr.pos.z[index]);
@@ -47,7 +47,10 @@ void Spring_generator::apply_force(double dt, int index) {
 	}
 }
 
-void Spring_generator::add_spring(int p1, int p2, float k, float rest_length) {
-	relations[p1].push_back(Relation(p2, k, rest_length));
-	relations[p2].push_back(Relation(p1, k, rest_length));
+void Spring_generator::add_spring(int p1, int p2, float k, float rest_length, float damp) {
+	float bc1 = 2 * std::sqrtf(k * scene.particles->mas[p1]);
+	float bc2 = 2 * std::sqrtf(k * scene.particles->mas[p1]);
+
+	relations[p1].push_back(Relation(p2, k, rest_length, damp * bc1));
+	relations[p2].push_back(Relation(p1, k, rest_length, damp * bc2));
 }

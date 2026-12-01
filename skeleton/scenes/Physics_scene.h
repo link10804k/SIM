@@ -73,9 +73,9 @@ public:
         }
     }
 
-    inline void add_spring(int p1, int p2, float k, float rest_length) {
+    inline void add_spring(int p1, int p2, float k, float rest_length, float damp) {
         assert(spring_generator != nullptr);
-        spring_generator->add_spring(p1, p2, k, rest_length);
+        spring_generator->add_spring(p1, p2, k, rest_length, damp);
     }
 
     void set_active_force_generator(int index, bool active);
