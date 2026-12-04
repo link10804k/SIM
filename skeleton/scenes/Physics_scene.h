@@ -47,29 +47,29 @@ public:
 
     template<typename T, typename ...Ts>
     requires std::is_base_of_v<Particle_system, T>
-    inline void add_particle_system(Ts... args) {
+    inline int add_particle_system(Ts... args) {
         if (num_particle_systems < MAX_PARTICLE_SYSTEMS) {
             particle_systems[num_particle_systems] = std::make_unique<T>(T(*this, std::forward<Ts>(args)...));
-            ++num_particle_systems;
+            return num_particle_systems++;
         }
     }
 
     template<typename T, typename ...Ts>
     requires std::is_base_of_v<Force_generator, T>
-    inline void add_force_generator(Ts... args) {
+    inline int add_force_generator(Ts... args) {
         if (num_force_generators < MAX_FORCE_GENERATORS) {
-            force_generators[num_force_generators] = std::make_unique<T>(T(*this, std::forward<Ts>(args)...));
-            ++num_force_generators;
+            force_generators[num_force_generators] = std::make_unique<T>(T(*this, num_force_generators, std::forward<Ts>(args)...));
+            return num_force_generators++;
         }
     }
 
     template<>
-    inline void add_force_generator<Spring_generator>() {
+    inline int add_force_generator<Spring_generator>() {
         if (num_force_generators < MAX_FORCE_GENERATORS) {
-            force_generators[num_force_generators] = std::make_unique<Spring_generator>(*this);
+            force_generators[num_force_generators] = std::make_unique<Spring_generator>(*this, num_force_generators);
             spring_generator = (Spring_generator*)force_generators[num_force_generators].get();
 
-            ++num_force_generators;
+            return num_force_generators++;
         }
     }
 
@@ -164,6 +164,17 @@ private:
     int num_force_generators = 0;
     std::unique_ptr<Force_generator> force_generators[MAX_FORCE_GENERATORS];
     bool act_force_gens[MAX_FORCE_GENERATORS];
+
+    //template<typename T>
+    //typelist<T> get_typelist() {
+    //    return typelist<T>;
+    //}
+    //
+    //template<typename T, typename... Ts>
+    //auto get_typelist(Ts ...args) {
+    //    return push_front<get_typelist(Ts...), T>;
+    //}
+
     // Muelles
     Spring_generator* spring_generator = nullptr; // NO HACER DELETE
 

@@ -7,7 +7,7 @@
 
 class Explosion_generator : public Force_generator {
 public:
-	Explosion_generator(Physics_scene& scene, Vector3D position, float radius, float explosion_force, float time_constant);
+	Explosion_generator(Physics_scene& scene, int index, Vector3D position, float radius, float explosion_force, float time_constant);
 	virtual ~Explosion_generator() = default;
 
 	void apply_force(double dt, int index) override;

@@ -5,7 +5,7 @@
 
 class Simple_gravity_generator : public Force_generator {
 public:
-	Simple_gravity_generator(Physics_scene& scene, float gravity_force = -9.8f);
+	Simple_gravity_generator(Physics_scene& scene, int index, float gravity_force = -9.8f);
 	~Simple_gravity_generator() = default;
 
 	void apply_force(double dt, int index) override;

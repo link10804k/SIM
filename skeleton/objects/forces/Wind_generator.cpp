@@ -2,8 +2,8 @@
 
 #include "../../scenes/Physics_scene.h"
 
-Wind_generator::Wind_generator(Physics_scene& scene, float k1, float k2, Vector3D pos, float radius, Vector3D wind_velocity)
-	: Force_generator(scene), k1(k1), k2(k2), pos(pos), radius(radius), wind_velocity(wind_velocity) {}
+Wind_generator::Wind_generator(Physics_scene& scene, int index, float k1, float k2, Vector3D pos, float radius, Vector3D wind_velocity)
+	: Force_generator(scene, index), k1(k1), k2(k2), pos(pos), radius(radius), wind_velocity(wind_velocity) {}
 
 void Wind_generator::apply_force(double dt, int index) {
 	if ((pos - Vector3D(scene.particles->tr.pos.x[index], scene.particles->tr.pos.y[index], scene.particles->tr.pos.z[index])).magnitude() <= radius) {

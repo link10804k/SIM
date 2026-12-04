@@ -5,8 +5,8 @@
 #include <cmath>
 #include <numbers>
 
-Explosion_generator::Explosion_generator(Physics_scene& scene, Vector3D position, float radius, float explosion_force, float time_constant)
-	: Force_generator(scene), position(position), radius(radius), explosion_force(explosion_force), time_constant(time_constant), time_zero(glutGet(GLUT_ELAPSED_TIME)) {}
+Explosion_generator::Explosion_generator(Physics_scene& scene, int index, Vector3D position, float radius, float explosion_force, float time_constant)
+	: Force_generator(scene, index), position(position), radius(radius), explosion_force(explosion_force), time_constant(time_constant), time_zero(glutGet(GLUT_ELAPSED_TIME)) {}
 
 void Explosion_generator::apply_force(double dt, int index) {
 	Vector3D vec = Vector3D(scene.particles->tr.pos.x[index], scene.particles->tr.pos.y[index], scene.particles->tr.pos.z[index]) - position;

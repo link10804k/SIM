@@ -9,7 +9,7 @@
 
 class Spring_generator : public Force_generator {
 public:
-	Spring_generator(Physics_scene& scene);
+	Spring_generator(Physics_scene& scene, int index);
 	virtual ~Spring_generator();
 
 	void apply_force(double dt, int index) override;
@@ -22,9 +22,8 @@ private:
 		float rest_length;
 
 		// 0: no amortiguado, 1: críticamento amortiguado, <1: subamortiguado, >1: sobreamortiguado
-		float damp;
+		float damp1, damp2;
 	};
-	//using vr = std::vector<Relation>[MAX_PARTICLES];
 	std::vector<Relation>* relations;
 };
 

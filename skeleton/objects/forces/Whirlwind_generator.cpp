@@ -2,8 +2,8 @@
 
 #include "../../scenes/Physics_scene.h"
 
-Whirlwind_generator::Whirlwind_generator(Physics_scene& scene, float k1, float k2, Vector3D pos, float radius)
-	: Wind_generator(scene, k1, k2, pos, radius, Vector3D(0, 0, 0)) { }
+Whirlwind_generator::Whirlwind_generator(Physics_scene& scene, int index, float k1, float k2, Vector3D pos, float radius)
+	: Wind_generator(scene, index, k1, k2, pos, radius, Vector3D(0, 0, 0)) { }
 
 void Whirlwind_generator::apply_force(double dt, int index) {
 	if (((pos + Vector3D(radius, radius, radius)) - Vector3D(scene.particles->tr.pos.x[index], scene.particles->tr.pos.y[index], scene.particles->tr.pos.z[index])).magnitude() <= radius) {
