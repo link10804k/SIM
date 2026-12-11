@@ -147,6 +147,8 @@ private:
         Vector4_array col;
         bool subscribed_force_gens[MAX_PARTICLES][MAX_FORCE_GENERATORS];
 
+        static constexpr float radius = 2.5f;
+
         Index_stack free_particle_index_stack;
     }; 
     Particles_struct* particles;

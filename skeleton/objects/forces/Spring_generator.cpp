@@ -37,7 +37,7 @@ void Spring_generator::apply_force(double dt, int index) {
 			Vector3 force = dist.normalize() * delta_x * r.k;
 			Vector3 force1 = force - r.damp1 * Vector3(scene.particles->vel.x[index], scene.particles->vel.y[index], scene.particles->vel.z[index]);
 			Vector3 force2 = -force - r.damp2 * Vector3(scene.particles->vel.x[r.other_index], scene.particles->vel.y[r.other_index], scene.particles->vel.z[r.other_index]);
-			// TODO: Está mal
+			
 			scene.particles->forc.x[index] += force1.x;
 			scene.particles->forc.y[index] += force1.y;
 			scene.particles->forc.z[index] += force1.z;

@@ -193,7 +193,7 @@ void Physics_scene::render(int count) {
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 	glDisable(GL_LIGHTING);
-	glPointSize(5.0f);
+	glPointSize(particles->radius*2);
 	glEnableClientState(GL_VERTEX_ARRAY);
 	glVertexPointer(3, GL_FLOAT, 0, positions);
 	glEnableClientState(GL_COLOR_ARRAY);
