@@ -125,9 +125,6 @@ void initPhysics(bool interactive)
 	SceneManager::instance().changeScene("Scene4");
 }
 
-int frames = 0;
-int t = 0;
-
 // Function to configure what happens in each step of physics
 // interactive: true if the game is rendering, false if it offline
 void stepPhysics(bool interactive, double dt)
@@ -151,12 +148,6 @@ void stepPhysics(bool interactive, double dt)
 		gScene->fetchResults(true);
 
 		gPhysicsTimeAccumulator -= gFixedTimestep;
-
-		frames = (frames + 1) % 60;
-		if (frames == 59) {
-			++t;
-			printf("Tiempo: %d\n", t);
-		}
 
 		// Fixed update
 		SceneManager::instance().update(gFixedTimestep); // Antes era dt
